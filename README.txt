@@ -1,4 +1,4 @@
-Salary & OT Calculator V6.3.5
+Salary & OT Calculator V6.3.6
 Update: no break deduction on normal days + holiday-only break deduction + OT meal allowance
 
 Payroll rules:
@@ -19,4 +19,7 @@ Validation: JavaScript syntax and archive integrity checked; embedded calculatio
 Deployment: extract all ZIP contents and upload/replace matching files in the existing GitHub Pages repository root. Do not upload the ZIP itself. Keep index.html as landing page and app.html as calculator.
 
 
-อัปเดต V6.3.5: วันปกติทั้งกะเช้าและกะดึกไม่หักพักเบรกจาก OT อีกต่อไป ส่วนวันหยุดยังหักพักจาก X1 เท่านั้น (กะเช้า 1 ชั่วโมง, กะดึก 0.5 ชั่วโมง) และไม่หัก X3 ซ้ำ ค่าอาหาร OT ใช้เกณฑ์อย่างน้อย 2 ชั่วโมงตามกฎเดิม
+อัปเดต V6.3.6: วันปกติทั้งกะเช้าและกะดึกไม่หักพักเบรกจาก OT อีกต่อไป ส่วนวันหยุดยังหักพักจาก X1 เท่านั้น (กะเช้า 1 ชั่วโมง, กะดึก 0.5 ชั่วโมง) และไม่หัก X3 ซ้ำ ค่าอาหาร OT ใช้เกณฑ์อย่างน้อย 2 ชั่วโมงตามกฎเดิม
+
+
+V6.3.6 Install Version Fix: manifest name/short_name and cache-busted manifest URL updated to V6.3.6. Payroll logic remains as in V6.3.5.
