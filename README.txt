@@ -1,32 +1,23 @@
-Salary & OT Calculator V6.3.1 — Landing / Install / QR + Leave Type Fix
+Salary & OT Calculator V6.3.4
+Update: consistent night-shift break handling + OT meal allowance + actual-workday environment allowance
 
-Package version: V6.3.1
+Payroll rules:
+1) Normal workday, night shift: enter the full recorded OT duration. Deduct 0.5 hour from payable OT. Example: recorded 4.0 hours -> net OT 3.5 hours.
+2) Normal workday, morning shift: OT after 17:00 is not reduced by the night-shift 0.5-hour break.
+3) Holiday, night shift: enter elapsed clock hours from shift start. Deduct the 0.5-hour break from X1 only; do not deduct it again from X3. X3 remains actual OT after 01:30.
+4) Holiday, morning shift: retain the previous rule: deduct 1 hour from X1; X3 after 17:00 remains unchanged.
+5) OT meal allowance checks recorded hours before break deduction: morning >= 3 hours; night >= 4 hours. For holiday entries, only X3 counts as OT for the threshold.
+6) Environment allowance and actual-workday count require a non-Off day with “ทำงานจริงในวันนี้?” = Yes.
+7) Landing page remains the entry point; “เปิดโปรแกรม”, conditional install button and QR code are retained.
 
-Entry flow (required):
-1. Open the GitHub Pages URL or scan qr-code.png.
-2. index.html is the landing page and shows Open App, Install App, and QR Code.
-3. The user must press “เปิดโปรแกรม” to enter app.html.
-4. PWA installation start_url is index.html, so launching the installed app also opens the landing page first.
+Examples:
+- Normal night shift: recorded OT 4.0h -> net OT 3.5h; meal allowance qualifies (4.0h recorded).
+- Holiday night shift: elapsed 17:00-05:00 = 12.0h -> X1 8.0h, X3 3.5h.
+- Holiday night shift: elapsed 17:00-05:30 = 12.5h -> X1 8.0h, X3 4.0h; meal allowance qualifies.
 
-Included files:
-- index.html: landing page with Open App, Install App, QR Code
-- app.html: Salary & OT Calculator application
-- manifest.webmanifest: PWA start_url points to index.html
-- sw.js: V6.3.1 cache/update handling
-- qr-code.png: QR code points to the GitHub Pages landing URL
-- icon-192.png / icon-512.png: app icons
+Validation: JavaScript syntax and archive integrity checked; embedded calculation tests updated. Not live-tested on GitHub Pages or physical Android/iOS browsers.
 
-Deployment:
-1. Back up the current GitHub Pages files.
-2. Extract this ZIP and upload all files inside it to the same repository paths, replacing the old files. Do not upload only the ZIP.
-3. Commit/push the changes.
-4. Open the GitHub Pages URL: it should show the landing page first. Press “เปิดโปรแกรม” to enter the calculator.
-5. If the installed PWA opens an old page, close it and clear/reload site data; the manifest start_url in this package is ./index.html.
+Deployment: extract all ZIP contents and upload/replace matching files in the existing GitHub Pages repository root. Do not upload the ZIP itself. Keep index.html as landing page and app.html as calculator.
 
-Verification performed for this package:
-- ZIP contains index.html, app.html, manifest, service worker, both icons, QR image, and this README.
-- QR image decodes to the GitHub Pages landing URL.
-- PWA manifest start_url is ./index.html (not app.html).
-- index.html Open App button points to ./app.html.
 
-Not claimed: a full live browser/Android runtime test has not been performed in this packaging step.
+อัปเดต V6.3.4: ค่าอาหาร OT ใช้เกณฑ์บันทึก OT ตั้งแต่ 2 ชั่วโมงขึ้นไปทั้งกะเช้าและกะดึก โดยวันปกติตรวจชั่วโมงก่อนหักพัก และวันหยุดตรวจจากชั่วโมง X3 เท่านั้น
