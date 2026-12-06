@@ -4,7 +4,7 @@
 <!-- Salary & OT Calculator v6.0 Production: automatic Social Security wage-base calculation for low/high wages -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Salary &amp; OT Calculator V6.3.4</title>
+<title>Salary &amp; OT Calculator V6.3.5</title>
 <style>
  :root{--blue:#ff3ea5;--blue2:#fff0f8;--green:#19e6c1;--green2:#e9fffb;--ink:#24152f;--muted:#725d78;--bg:#100b1c;--line:#e5c9e1;--danger:#ff3b5c;--orange:#ffb21a;--purple:#8b5cf6;--cyan:#20d9ff;--slate:#4b3a55;--sun:#ff6b4a;--night:#160d25}
 *{box-sizing:border-box}html{width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}body{margin:0;min-width:0;width:100%;overflow-x:hidden;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;background:radial-gradient(circle at 12% 8%,#ff3ea51f,transparent 28%),radial-gradient(circle at 88% 18%,#20d9ff18,transparent 25%),linear-gradient(145deg,#0c0814,#171024 52%,#0c1420);color:#fff;min-height:100vh}
@@ -605,7 +605,7 @@ html body[data-theme="dark"] .history-box{background:#0b1433;border:1px solid #2
 <body>
 <header>
 <div class="wrap">
-<h1>Salary &amp; OT Calculator V6.3.4</h1>
+<h1>Salary &amp; OT Calculator V6.3.5</h1>
 <div class="theme-control no-print"><button type="button" class="theme-toggle" id="themeMode" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่างและมืด">☀️</button></div>
 <p>เงินเดือน • OT • สวัสดิการ</p>
 </div>
@@ -614,7 +614,7 @@ html body[data-theme="dark"] .history-box{background:#0b1433;border:1px solid #2
 <nav class="modern-nav no-print" aria-label="เมนูหลัก">
   <div class="modern-nav-inner">
     <div class="brand-mark" aria-hidden="true">▦</div>
-    <div class="brand-copy"><strong>Salary &amp; OT</strong><small>Calculator <span>V6.3.4</span></small></div>
+    <div class="brand-copy"><strong>Salary &amp; OT</strong><small>Calculator <span>V6.3.5</span></small></div>
 
     <div class="nav-actions" role="group" aria-label="สลับหน้าต่างแสดงผล">
       <button type="button" class="nav-tab active" data-view="deductions"><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">ข้อมูลพนักงาน</span></button>
@@ -679,7 +679,7 @@ html body[data-theme="dark"] .history-box{background:#0b1433;border:1px solid #2
 <section class="card section settings-card" data-panel="benefits">
 <h2>สวัสดิการ</h2><p class="muted">Payroll: ทำเครื่องหมายเฉพาะรายการที่เป็นค่าจ้างและต้องนำส่งประกันสังคม รายการ OT และค่าทำงานวันหยุดไม่ถูกนำเข้าฐานโดยอัตโนมัติ</p>
 <div id="benefits" class="checks"></div>
-<p class="muted">ติ๊กเลือกเพื่อให้คำนวณเท่านั้น • รายวันคำนวณตามวันที่มีสิทธิ • ค่าอาหาร OT: ทั้งกะเช้าและกะดึกต้องบันทึก OT ตั้งแต่ 2 ชม.ขึ้นไป (ตรวจชั่วโมงก่อนหักพัก)</p>
+<p class="muted">ติ๊กเลือกเพื่อให้คำนวณเท่านั้น • รายวันคำนวณตามวันที่มีสิทธิ • ค่าอาหาร OT: ทั้งกะเช้าและกะดึกต้องบันทึก OT ตั้งแต่ 2 ชม.ขึ้นไป • วันปกติไม่หักพักเบรก</p>
 </section>
 
 <section class="card section" id="monthlySummaryCard" data-panel="reports">
@@ -818,18 +818,18 @@ function loadData(){
    if(!Number.isFinite(Number(state.settings.providentRate)))state.settings.providentRate=0;
    state.settings.ssRate=5;state.settings.ssCap=17500;
    state.benefits=state.benefits||{};state.months=state.months||{};
-   state.meta=Object.assign({currentMonth:'',shiftPreview:'morning',savedAt:0,appVersion:'5.4'},state.meta||{}); state.meta.appVersion='6.3.4';
+   state.meta=Object.assign({currentMonth:'',shiftPreview:'morning',savedAt:0,appVersion:'5.4'},state.meta||{}); state.meta.appVersion='6.3.5';
    benefitDefs.forEach(b=>{if(!state.benefits[b.id])state.benefits[b.id]={enabled:false,amount:b.default,mode:b.mode,ssEligible:b.ssEligible};else if(typeof state.benefits[b.id].ssEligible!=='boolean')state.benefits[b.id].ssEligible=b.ssEligible; if(b.id==='night')state.benefits[b.id].mode='daily';if(b.id==='education')state.benefits[b.id].mode='monthly'});
    const normalized=JSON.stringify(state);localStorage.setItem(KEY,normalized);if(window.Android&&Android.saveData)Android.saveData(normalized);
  }catch(e){defaultState()}
  currentMonth=state.meta.currentMonth||ymNow();document.getElementById('month').value=currentMonth;applyStateToInputs();renderAll();toast('โหลดข้อมูลทั้งหมดแล้ว • การตั้งค่าและประวัติเดือนยังคงอยู่');
 }
-function saveAll(showToast=true){syncMonth();syncInputs();state.meta.currentMonth=currentMonth;state.meta.savedAt=Date.now();state.meta.appVersion='6.3.4';const raw=JSON.stringify(state);localStorage.setItem(KEY,raw);if(window.Android&&Android.saveData)Android.saveData(raw);renderHistory();if(showToast)toast(`บันทึกข้อมูล ${monthLabel(currentMonth)} แล้ว • การตั้งค่าทั้งหมดถูกเก็บไว้`)}
+function saveAll(showToast=true){syncMonth();syncInputs();state.meta.currentMonth=currentMonth;state.meta.savedAt=Date.now();state.meta.appVersion='6.3.5';const raw=JSON.stringify(state);localStorage.setItem(KEY,raw);if(window.Android&&Android.saveData)Android.saveData(raw);renderHistory();if(showToast)toast(`บันทึกข้อมูล ${monthLabel(currentMonth)} แล้ว • การตั้งค่าทั้งหมดถูกเก็บไว้`)}
 function saveSettings(){saveAll(false);recalcRender();toast('บันทึกการตั้งค่าและข้อมูลทั้งหมดแล้ว')}
 function applyStateToInputs(){
  const s=state.settings||{};['salary','ssRate','ssCap','providentRate','otherDeduct'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=s[id]??0});const ot=document.getElementById('otRate');if(ot){ot.value=otHourlyRate().toFixed(2);ot.placeholder='คำนวณจากเงินเดือน + วุฒิการศึกษา'} const sb=document.getElementById('ssBaseDisplay');if(sb){const r=monthCalc();sb.value=(r.ssBase||0).toFixed(2)}
 }
-function autoSave(){try{syncMonth();syncInputs();state.meta.currentMonth=currentMonth;state.meta.savedAt=Date.now();state.meta.appVersion='6.3.4';const raw=JSON.stringify(state);localStorage.setItem(KEY,raw);if(window.Android&&Android.saveData)Android.saveData(raw);renderHistory()}catch(e){}}
+function autoSave(){try{syncMonth();syncInputs();state.meta.currentMonth=currentMonth;state.meta.savedAt=Date.now();state.meta.appVersion='6.3.5';const raw=JSON.stringify(state);localStorage.setItem(KEY,raw);if(window.Android&&Android.saveData)Android.saveData(raw);renderHistory()}catch(e){}}
 function syncInputs(){
  state.settings.salary=num('salary');state.settings.otRate=otHourlyRate();
  state.settings.ssRate=5;state.settings.ssCap=17500;state.settings.providentRate=num('providentRate');state.settings.otherDeduct=num('otherDeduct');
@@ -858,8 +858,8 @@ function renderBenefits(){
 }
 function shiftInfo(){
  return document.querySelector('input[name=shiftPreview]:checked').value==='morning'
- ? '<b>กะเช้า:</b> 08:00–17:00 (พัก 12:00–13:00) • เริ่มนับ OT หลัง 17:00'
- : '<b>กะกลางคืน:</b> 17:00–01:30 (พัก 21:00–21:30) • เริ่มนับ OT หลัง 01:30 • OT กะดึกหักพัก 0.5 ชม. จากชั่วโมงที่บันทึก • บันทึกตามวันที่เริ่มเข้ากะ';
+ ? '<b>กะเช้า:</b> 08:00–17:00 (พัก 12:00–13:00) • เริ่มนับ OT หลัง 17:00 • วันปกติไม่หักพักเบรกจาก OT'
+ : '<b>กะกลางคืน:</b> 17:00–01:30 (พัก 21:00–21:30) • เริ่มนับ OT หลัง 01:30 • วันปกติไม่หักพักเบรกจาก OT • บันทึกตามวันที่เริ่มเข้ากะ';
 }
 function renderShiftInfo(){const chosen=state.meta?.shiftPreview||'morning';const radio=document.querySelector(`input[name=shiftPreview][value=\"${chosen}\"]`);if(radio)radio.checked=true;document.getElementById('shiftInfo').innerHTML=shiftInfo()}
 function saveShiftPreview(){const r=document.querySelector('input[name=shiftPreview]:checked');state.meta=state.meta||{};state.meta.shiftPreview=r?.value||'morning';autoSave();renderShiftInfo()}
@@ -883,9 +883,8 @@ function calcDay(d){
  // เก็บชั่วโมงที่บันทึกก่อนหักพัก แยกจากชั่วโมงสุทธิสำหรับตรวจสิทธิ์ค่าอาหาร OT
  const enteredOtHours=d.type==='normal_ot'?clampHours(d.ot):0;
  if(d.type==='normal_ot'){
-  // กะดึกบันทึก OT เต็มก่อนหักพัก: 4 ชม. - 0.5 ชม. = OT สุทธิ 3.5 ชม.
-  // กะเช้า OT เริ่มหลัง 17:00 จึงไม่มีเวลาพักกะดึกให้หักจาก OT
-  ot=Math.max(0,enteredOtHours-(d.shift==='night'?0.5:0));
+  // วันปกติทั้งกะเช้าและกะดึกไม่หักพักเบรกจาก OT
+  ot=enteredOtHours;
  }
  if(d.type==='holiday'){
   const h=clampHours(d.holidayHours);
@@ -903,7 +902,7 @@ function calcDay(d){
  const rate=otHourlyRate();
  const otAmt=ot*rate*1.5,x1Amt=x1*rate,x3Amt=x3*rate*3;
  // ค่าอาหาร OT ใช้เกณฑ์ 2 ชม. ทั้งกะเช้าและกะดึก
- // วันปกติตรวจชั่วโมงที่บันทึกก่อนหักพัก; วันหยุดใช้เฉพาะ X3 ซึ่งเป็น OT จริง; X1 ไม่ใช่ OT
+ // วันปกติใช้ชั่วโมง OT ที่บันทึกโดยไม่หักพัก; วันหยุดใช้เฉพาะ X3 ซึ่งเป็น OT จริง; X1 ไม่ใช่ OT
  const foodThreshold=foodOtThreshold(d);
  const recordedOtHours=d.type==='normal_ot'?enteredOtHours:(d.type==='holiday'?x3:0);
  const otEligible=isActualWorkDay(d)&&recordedOtHours>=foodThreshold;
@@ -1150,8 +1149,8 @@ async function exportSummaryCSV(){
 }
 async function backupJSON(){
  try{
-  syncMonth();syncInputs();state.meta=state.meta||{};state.meta.currentMonth=currentMonth;state.meta.savedAt=Date.now();state.meta.appVersion='6.3.4';
-  const payload={app:'Salary & OT Calculator',version:'6.3.4',exportedAt:new Date().toISOString(),data:state};
+  syncMonth();syncInputs();state.meta=state.meta||{};state.meta.currentMonth=currentMonth;state.meta.savedAt=Date.now();state.meta.appVersion='6.3.5';
+  const payload={app:'Salary & OT Calculator',version:'6.3.5',exportedAt:new Date().toISOString(),data:state};
   const json=JSON.stringify(payload,null,2);await saveExportFile(json,'application/json;charset=utf-8',`salary-backup-${currentMonth}.json`,'backup');toast('สำรองข้อมูลเรียบร้อย');
  }catch(e){toast('สำรองข้อมูลไม่สำเร็จ')}
 }
@@ -1286,7 +1285,7 @@ function tests(){
  '2099-01-04':{type:'holiday',holidayHours:12,shift:'morning',worked:'1'},
  '2099-01-05':{type:'no_ot',ot:0,shift:'morning',worked:'1'}
  }}};
- const c=monthCalc();t('actual workday count excludes marked non-work day',c.workedDays===3);t('OT base includes education',Math.abs(c.otBaseSalary-18500)<.001);t('OT rate uses salary+education',Math.abs(c.otRate-(18500/30/8))<.001);t('normal OT 1.5h amount',Math.abs(c.ot-(1.5*(18500/30/8)*1.5))<.001);t('morning OT 2h gets food',calcDay({type:'normal_ot',ot:2,shift:'morning',worked:'1'}).otFoodEligible); t('morning OT below 2h no food',!calcDay({type:'normal_ot',ot:1.99,shift:'morning',worked:'1'}).otFoodEligible); t('night OT recorded 4h nets 3.5h after 0.5h break',Math.abs(calcDay({type:'normal_ot',ot:4,shift:'night',worked:'1'}).ot-3.5)<.001); t('night OT recorded 4h still gets food',calcDay({type:'normal_ot',ot:4,shift:'night',worked:'1'}).otFoodEligible); t('night OT recorded 2h gets food',calcDay({type:'normal_ot',ot:2,shift:'night',worked:'1'}).otFoodEligible); t('night OT recorded below 2h no food',!calcDay({type:'normal_ot',ot:1.99,shift:'night',worked:'1'}).otFoodEligible); t('morning OT is not reduced by night break',Math.abs(calcDay({type:'normal_ot',ot:4,shift:'morning',worked:'1'}).ot-4)<.001);t('morning holiday 8h actual span gives X1=7 X3=0',Math.abs(calcDay({type:'holiday',holidayHours:8,shift:'morning'}).x1-7)<.001&&Math.abs(calcDay({type:'holiday',holidayHours:8,shift:'morning'}).x3)<.001);t('morning holiday 9h actual span gives X1=8 X3=0',Math.abs(calcDay({type:'holiday',holidayHours:9,shift:'morning'}).x1-8)<.001&&Math.abs(calcDay({type:'holiday',holidayHours:9,shift:'morning'}).x3)<.001);t('morning holiday 12h actual span gives X1=8 X3=3',Math.abs(c.x1H-8)<.001&&Math.abs(c.x3H-3)<.001);
+ const c=monthCalc();t('actual workday count excludes marked non-work day',c.workedDays===3);t('OT base includes education',Math.abs(c.otBaseSalary-18500)<.001);t('OT rate uses salary+education',Math.abs(c.otRate-(18500/30/8))<.001);t('normal OT 1.5h amount',Math.abs(c.ot-(1.5*(18500/30/8)*1.5))<.001);t('morning OT 2h gets food',calcDay({type:'normal_ot',ot:2,shift:'morning',worked:'1'}).otFoodEligible); t('morning OT below 2h no food',!calcDay({type:'normal_ot',ot:1.99,shift:'morning',worked:'1'}).otFoodEligible); t('normal night OT 4h is not reduced by break',Math.abs(calcDay({type:'normal_ot',ot:4,shift:'night',worked:'1'}).ot-4)<.001); t('night OT recorded 4h still gets food',calcDay({type:'normal_ot',ot:4,shift:'night',worked:'1'}).otFoodEligible); t('night OT recorded 2h gets food',calcDay({type:'normal_ot',ot:2,shift:'night',worked:'1'}).otFoodEligible); t('night OT recorded below 2h no food',!calcDay({type:'normal_ot',ot:1.99,shift:'night',worked:'1'}).otFoodEligible); t('normal morning OT is not reduced by break',Math.abs(calcDay({type:'normal_ot',ot:4,shift:'morning',worked:'1'}).ot-4)<.001); t('normal night OT 2h qualifies for food without break deduction',calcDay({type:'normal_ot',ot:2,shift:'night',worked:'1'}).otFoodEligible);t('morning holiday 8h actual span gives X1=7 X3=0',Math.abs(calcDay({type:'holiday',holidayHours:8,shift:'morning'}).x1-7)<.001&&Math.abs(calcDay({type:'holiday',holidayHours:8,shift:'morning'}).x3)<.001);t('morning holiday 9h actual span gives X1=8 X3=0',Math.abs(calcDay({type:'holiday',holidayHours:9,shift:'morning'}).x1-8)<.001&&Math.abs(calcDay({type:'holiday',holidayHours:9,shift:'morning'}).x3)<.001);t('morning holiday 12h actual span gives X1=8 X3=3',Math.abs(c.x1H-8)<.001&&Math.abs(c.x3H-3)<.001);
  state.months['2099-01'].days['2099-01-04'].shift='night';
  const nightHoliday=monthCalc();t('night holiday 12h actual span gives X1=8 X3=3.5',Math.abs(nightHoliday.x1H-8)<.001&&Math.abs(nightHoliday.x3H-3.5)<.001); t('holiday night food uses X3 OT >=2h',calcDay({type:'holiday',holidayHours:10.5,shift:'night',worked:'1'}).otFoodEligible); t('holiday night X3 below 2h no food',!calcDay({type:'holiday',holidayHours:10.49,shift:'night',worked:'1'}).otFoodEligible); t('holiday morning food uses X3 OT >=2h',calcDay({type:'holiday',holidayHours:11,shift:'morning',worked:'1'}).otFoodEligible); t('holiday morning X3 below 2h no food',!calcDay({type:'holiday',holidayHours:10.99,shift:'morning',worked:'1'}).otFoodEligible); t('non-work day cannot earn OT food',!calcDay({type:'normal_ot',ot:5,shift:'morning',worked:'0'}).otFoodEligible);
  state.months['2099-01'].days['2099-01-04'].shift='morning';t('NO OT has zero OT',c.otH===3.5);t('SS legal wage base',Math.abs(c.ss-850)<.001&&Math.abs(c.ssBase-17000)<.001);
